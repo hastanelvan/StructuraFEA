@@ -1,0 +1,31 @@
+# Virtual environments and local Python settings
+.venv/
+venv/
+.python-version
+
+# Python caches, coverage, and build outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_temp*/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local credentials and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+credentials.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+graphify-out/
+/public-release/

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "structura-fea"
+version = "1.0.0"
+requires-python = ">=3.10"
+description = "A finite element project for Euler–Bernoulli cantilever beams."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+visualization = ["matplotlib>=3.7", "pillow>=13"]
+dashboard = ["streamlit>=1.53,<2", "altair>=5,<7", "pandas", "matplotlib>=3.7", "pillow>=13"]
+test = ["pytest", "pillow>=13", "matplotlib>=3.7", "ruff", "streamlit>=1.53,<2", "altair>=5,<7", "pandas"]
+
+[tool.setuptools.packages.find]
+include = ["structura_fea", "structura_fea.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
