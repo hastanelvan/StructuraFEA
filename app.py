@@ -29,7 +29,7 @@ BENCHMARK = {
 
 
 def reset_benchmark() -> None:
-    """Restore the verified Phase 6 four-element, downward uniform-load case."""
+    """Restore the four-element benchmark with a uniform downward load."""
     st.session_state.update(BENCHMARK)
 
 
@@ -238,7 +238,17 @@ def run() -> None:
             st.info(
                 "The pure tip-force solution is cubic. Discretization errors are zero in exact arithmetic, so the measured errors reflect roundoff. Zero loading gives zero errors."
             )
-        st.dataframe(table, width="stretch", hide_index=True)
+        st.dataframe(
+            table,
+            width="stretch",
+            hide_index=True,
+            column_config={
+                "elements": "Elements",
+                "h_m": "Element length (m)",
+                "displacement_error_m": "Displacement error at L/3 (m)",
+                "energy_error_sqrt_J": "Energy error (√J)",
+            },
+        )
         st.download_button(
             "Download mesh study · CSV",
             csv_bytes(table),
@@ -254,7 +264,10 @@ def run() -> None:
         )
         st.subheader("Verification and limitations")
         st.write(
-            "For the benchmark uniform load, the Phase 6 study observed fourth-order interior displacement and second-order energy-norm convergence. Compare at an interior station because the exact tip displacement can be reproduced even on a coarse mesh."
+            "In the uniform-load benchmark, mesh refinement showed fourth-order "
+            "convergence of displacement at x = L/3 and second-order convergence "
+            "in the energy norm. Check an interior point because even a coarse "
+            "mesh can reproduce the exact tip displacement."
         )
         st.latex(r"\|e\|_E^2=\int_0^L EI\,[M/(EI)-w_h'']^2\,dx")
         st.write(

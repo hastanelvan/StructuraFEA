@@ -1,5 +1,8 @@
 """End-to-end cantilever verification against the independent analytical model."""
 
+import csv
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -10,12 +13,28 @@ from structura_fea import (
     RectangularSection,
     solve_cantilever,
 )
+from structura_fea._postprocessing import sample_fields
 
 
 @pytest.fixture
 def beam() -> BeamGeometry:
     """Use a non-unit length (m) so derivative scaling enters every comparison."""
     return BeamGeometry(2.4, Material(180e9), RectangularSection(0.04, 0.06))
+
+
+def test_sampled_field_layout(beam: BeamGeometry) -> None:
+    """Sampling a different span and mesh preserves the benchmark CSV layout."""
+    fem = solve_cantilever(beam, 7, tip_load=-900.0, distributed_load=650.0)
+    exact = CantileverSolution(beam, tip_load=-900.0, distributed_load=650.0)
+    fields = sample_fields(fem, exact)
+
+    archive = Path(__file__).resolve().parents[1] / "results/phase6/beam_fields.csv"
+    with archive.open(newline="", encoding="utf-8") as stream:
+        assert list(fields) == next(csv.reader(stream))
+    for values in fields.values():
+        assert values.shape == (129,)
+        assert values.dtype == np.float64
+    assert fields["x_m"][[0, 64, -1]].tolist() == [0.0, beam.length / 2, beam.length]
 
 
 @pytest.mark.parametrize("count", [1, 7])

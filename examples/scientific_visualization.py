@@ -14,8 +14,8 @@ from numpy.typing import NDArray
 from examples.mesh_convergence import UNIFORM_LOAD, ConvergencePoint, convergence_study
 from examples.verify_cantilever import benchmark_beam
 from structura_fea import CantileverSolution, FEMSolution, solve_cantilever
+from structura_fea._postprocessing import Columns, sample_fields
 
-Columns = dict[str, NDArray[np.float64]]
 INK, BLUE, ORANGE = "#233746", "#126b83", "#b04b20"
 FIELD_ELEMENTS = 4
 DPI = 300
@@ -27,26 +27,6 @@ def write_columns(path: Path, data: Columns) -> None:
         writer = csv.writer(stream)
         writer.writerow(data)
         writer.writerows(zip(*data.values(), strict=True))
-
-
-def sample_fields(fem: FEMSolution, exact: CantileverSolution) -> Columns:
-    """Sample 129 equally spaced span stations, including the clamp and tip."""
-    x = np.linspace(0.0, fem.beam.length, 129)
-    fields = {
-        "w_fem_m": fem.displacement,
-        "w_exact_m": exact.displacement,
-        "theta_fem_rad": fem.rotation,
-        "theta_exact_rad": exact.rotation,
-        "shear_fem_N": fem.equilibrium_shear_force,
-        "shear_exact_N": exact.shear_force,
-        "moment_equilibrium_Nm": fem.equilibrium_bending_moment,
-        "moment_curvature_Nm": fem.bending_moment,
-        "moment_exact_Nm": exact.bending_moment,
-    }
-    return {
-        "x_m": x,
-        **{key: np.array([field(s) for s in x]) for key, field in fields.items()},
-    }
 
 
 def comparison(

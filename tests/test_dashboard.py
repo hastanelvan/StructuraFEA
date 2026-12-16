@@ -1,5 +1,7 @@
 """Verify the dashboard data adapter, exports and Streamlit interactions."""
 
+import subprocess
+import sys
 from io import BytesIO
 from pathlib import Path
 
@@ -11,6 +13,26 @@ from streamlit.testing.v1 import AppTest
 
 from dashboard.analysis import analyze, assumption_warnings, make_beam, refinement
 from dashboard.charts import csv_bytes, field_png
+
+
+def test_analysis_without_examples() -> None:
+    """Use a fresh interpreter so other tests cannot preload the example scripts."""
+    script = """
+import sys
+sys.path.insert(0, ".")
+sys.modules["examples"] = None
+
+from dashboard.analysis import analyze, make_beam, refinement
+
+beam = make_beam(1.5, 30, 50, 200)
+analyze(beam, 4, 0, -160)
+refinement(beam, 0, -160)
+"""
+    subprocess.run(
+        [sys.executable, "-I", "-c", script],
+        cwd=Path(__file__).resolve().parents[1],
+        check=True,
+    )
 
 
 def test_benchmark_metrics_and_exports() -> None:
