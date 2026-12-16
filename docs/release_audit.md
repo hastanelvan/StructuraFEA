@@ -1,6 +1,6 @@
 # Engineering and release audit
 
-The audit inspected the analytical and numerical implementations, ran the independent verification suite, and regenerated the scientific outputs. The numerical results below use Windows x64 and CPython 3.15.2.
+The v1.0.0 audit inspected the analytical and numerical implementations, ran the independent verification suite, and regenerated the scientific outputs. The numerical results below use Windows x64 and CPython 3.15.2. See [post-publication verification](#post-publication-verification) for the subsequent GitHub Actions runs and local rerun.
 
 ## Scientific findings
 
@@ -19,7 +19,7 @@ The operator tests use machine-epsilon-scaled tolerances and independent exact p
 
 ## Software and artifacts
 
-The analytical model and numerical solver share geometry and material types. The dashboard calls the public solver, the Phase 6 field sampler, and the energy-error integrator. UI conversion maps GPa to Pa and millimetres to metres before solving. The 129-station display grid includes both ends. Reported extrema use the element fields directly and can fall between display stations.
+The analytical model and numerical solver share geometry and material types. The dashboard calls the public solver, the field sampler used for the benchmark plots, and the energy-error integrator. UI conversion maps GPa to Pa and millimetres to metres before solving. The 129-station display grid includes both ends. Reported extrema use the element fields directly and can fall between display stations.
 
 The energy-error integrator previously squared curvature values before summing. A $10^{-175}$ N/m uniform load on the benchmark beam produced zero absolute norm and an invalid relative norm despite a representable nonzero answer. Squaring can also overflow for large loads. The corrected integrator accumulates weighted curvature magnitudes with `hypot`. A zero reference now returns an explicitly undefined relative norm without a division warning. The dashboard uses this common routine for every load case. Regression tests exercise zero, tiny and large signed loads.
 
@@ -64,7 +64,7 @@ The full Python 3.11 installation differed from the Windows 3.15 constraints in 
 | Windows CPython 3.11.18 | Fresh installation of the final dashboard and test extras with NumPy 2.4.6, SciPy 1.17.1, Streamlit 1.67.0 and Pillow 13.0.0. Dependency check passed. All 148 tests passed in 18.19 s. Ruff lint and format checks passed. |
 | Windows CPython 3.13.18 | Freshly resolved full environment with SciPy 1.18.1, Streamlit 1.67.0 and Pillow 13.0.0. All 148 tests passed in 27.00 s. |
 | Ruff lint and formatting | Both `ruff check .` and `ruff format --check .` passed. |
-| GitHub Actions targets | Windows and Ubuntu, Python 3.10 (solver), 3.11, 3.13 and 3.15 (full). Hosted runs are pending. macOS was untested. |
+| GitHub Actions targets at audit time | The workflow specified Windows and Ubuntu with Python 3.10 (solver), 3.11, 3.13 and 3.15 (full). Hosted results were unavailable during the audit. macOS was untested. |
 
 Each suite used a fresh project-local base directory and disabled the pytest cache provider. The constraints file pins the tested runtime and test distributions for Windows x64/CPython 3.15.2. Build tools and wheel hashes are outside its scope. The lower Python bound reflects language features in the source. The pinned NumPy and SciPy builds require Python 3.12 or newer. Other interpreters use the general dependency ranges. [Windows constraints](../constraints-windows-py315.txt)
 
@@ -72,4 +72,17 @@ Each suite used a fresh project-local base directory and disabled the pytest cac
 
 ## Publication decision
 
-The tests verify the implementation against the documented analytical and numerical benchmarks. Experimental validation, external solver comparison, and public multiuser deployment remain outside this evidence. Hosted CI results are pending.
+The tests verify the implementation against the documented analytical and numerical benchmarks. Experimental validation, external solver comparison, and public multiuser deployment remain outside this evidence.
+
+## Post-publication verification
+
+On 29 November 2026, GitHub Actions completed two successful runs of **Engineering verification** at commit [`72098c72bdab1de19c1239197cfd786a3d9d4a28`](https://github.com/hastanelvan/StructuraFEA/commit/72098c72bdab1de19c1239197cfd786a3d9d4a28).
+
+| Branch or tag | Hosted result |
+| --- | --- |
+| [`main` branch, run #1](https://github.com/hastanelvan/StructuraFEA/actions/runs/46289612548) | 8 of 8 jobs passed |
+| [`v1.0.0` tag, run #2](https://github.com/hastanelvan/StructuraFEA/actions/runs/46290079352) | 8 of 8 jobs passed |
+
+Both runs covered Windows and Ubuntu. Python 3.10 ran the solver subset, excluding `tests/test_dashboard.py` and `tests/test_phase6.py`. Python 3.11, 3.13 and 3.15 ran the full suite. These results apply only to the commit above.
+
+A separate local check of the same commit on Windows x64 with CPython 3.15.2 matched all 47 dependency pins. All 148 tests passed in 15.59 seconds. The dependency check, Ruff lint and Ruff formatting checks also passed.

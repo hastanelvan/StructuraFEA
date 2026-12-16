@@ -1,6 +1,8 @@
 # Cantilever verification
 
-The complete suite collected 126 tests. All 126 passed, with 0 failed and 0 skipped. The baseline was 78 passing tests. The first review added 40 cases, and the continuation added eight covering global energy balance and section forces near the clamp. Four regression cases exposed precision loss in the analytical API before the corrections below. The original tolerances were preserved.
+## Historical verification checkpoint
+
+The six solver modules below accounted for **126 passing tests** at this early checkpoint, with no failures or skips. The original 78 tests grew to 118, then eight checks of global energy balance and section forces near the clamp brought the total to 126. Four regression cases exposed precision loss in the analytical API before the corrections below. The original tolerances were preserved.
 
 | Test module | Passed | Failed | What it checks |
 | --- | ---: | ---: | --- |
@@ -10,6 +12,8 @@ The complete suite collected 126 tests. All 126 passed, with 0 failed and 0 skip
 | `test_fem.py` | 14 | 0 | End-to-end fields, traction recovery, mesh refinement and sampling domain |
 | `test_cantilever_verification.py` | 42 | 0 | Nodal and interior benchmarks, zero response, scaling, energy balance, cancelling reactions, fiber stress, analytical regressions and invalid solver inputs |
 | `test_equilibrium_operators.py` | 6 | 0 | Element symmetry and end tractions, every entry of the global stiffness and load array, and independent free-row residuals |
+
+The [convergence and export checkpoint](mesh_convergence.md#historical-verification-checkpoint) later recorded 137 passing tests. The [v1.0.0 release audit](release_audit.md#compatibility-and-executed-checks) recorded 148.
 
 ## Reference problem
 
@@ -76,7 +80,7 @@ These analytical tests use $32\epsilon$ relative tolerance and zero absolute tol
 
 ### Section forces near the clamp
 
-The continuation also checked section equilibrium at $x=10^{-6}$ m with $q=160$ N/m. For $P=-240$ N the root shear vanishes, and for $P=-120$ N the root moment vanishes. Computing the outboard distance first lost precision in both cases. Near the clamp the corrected calculation combines opposing root loads before subtracting the inboard load. The tests use the same $32\epsilon$ relative budget as the analytical kinematics regressions. Each reference uses the exact binary station supplied to the API.
+The section equilibrium checks use $x=10^{-6}$ m with $q=160$ N/m. For $P=-240$ N the root shear vanishes, and for $P=-120$ N the root moment vanishes. Computing the outboard distance first lost precision in both cases. Near the clamp the corrected calculation combines opposing root loads before subtracting the inboard load. The tests use the same $32\epsilon$ relative budget as the analytical kinematics regressions. Each reference uses the exact binary station supplied to the API.
 
 | Field | Analytical, rounded | Before correction | Corrected | Final absolute error | Final relative error |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -87,9 +91,10 @@ The continuation also checked section equilibrium at $x=10^{-6}$ m with $q=160$ 
 
 Verification covers linear static Euler–Bernoulli bending of slender prismatic rectangular cantilevers with constant $EI$, an ideal clamp, a transverse tip force and a full-span uniform load. Stress recovery represents longitudinal bending stress. Local clamp stresses, shear deformation, large rotations and material nonlinearity lie outside the model. The benchmark data are computational. Experimental validation and accuracy on arbitrarily fine or ill-conditioned meshes remain open. Small free-row residuals measure equation balance and can coexist with the interior field errors shown above.
 
-The run used Windows, Python 3.15.2, NumPy 2.5.5, SciPy 1.18.1 and pytest 9.2.0. From the repository root, use the existing environment to rerun the full suite and regenerate the measured-results table.
+The 126-test checkpoint used Windows, Python 3.15.2, NumPy 2.5.5, SciPy 1.18.1 and pytest 9.2.0. To print the [measured results](#measured-results), run the following from the project root with the [solver environment](../README.md#quick-start) active.
 
-```powershell
-& .\.venv\Scripts\python.exe -m pytest
-& .\.venv\Scripts\python.exe -X utf8 -m examples.verify_cantilever
+```sh
+python -X utf8 -m examples.verify_cantilever
 ```
+
+The uniform case here applies **+160 N/m upward**. The [dashboard benchmark](../README.md#reproduce-the-benchmark) applies **−160 N/m downward**, reversing the signs of the displacement and reactions. For the full suite and Ruff commands, see [Run the checks](../README.md#run-the-checks).

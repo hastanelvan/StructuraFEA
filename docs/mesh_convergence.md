@@ -1,4 +1,4 @@
-# Phase 6 · Cantilever fields and mesh convergence
+# Cantilever fields and mesh convergence
 
 The 64-element solution gave a displacement error of $1.57114\times10^{-12}$ m at $x=0.5$ m and a relative energy-norm error of $4.06901\times10^{-5}$. Halving the element length reduced the displacement error by approximately 16 and the energy-norm error by 4. The four-element field plots show why the recovery method matters even when nodal displacements match to roundoff.
 
@@ -55,13 +55,14 @@ The benchmark verifies linear, small-deflection bending for a slender prismatic 
 
 ## Reproduction
 
-From the repository root on Windows, run the following with the existing virtual environment. The generator writes eight 300 dpi PNGs and four CSV files to the Phase 6 results directory. Its optional output argument selects another directory.
+Use Python 3.11 or newer with the [visualization, dashboard or contributor installation](../README.md#choose-an-installation). From the project root with the virtual environment active, run the generator.
 
-~~~powershell
-& .\.venv\Scripts\python.exe -m examples.scientific_visualization --output results/phase6
-& .\.venv\Scripts\python.exe -m pytest -v -p no:cacheprovider
-& .\.venv\Scripts\python.exe -m ruff check .
-& .\.venv\Scripts\python.exe -m ruff format --check .
-~~~
+```sh
+python -m examples.scientific_visualization --output build/benchmark-results
+```
 
-The recorded run used Python 3.15.2, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2, pytest 9.2.0 and Ruff 0.17.6. All 137 tests passed, including the 126 pre-existing cases and 11 Phase 6 cases. The new tests compare measured errors with independent formulas and regenerate all exports in a temporary directory to check their contents, units-dependent numerical values, and image resolution.
+The generator creates the Git-ignored `build/benchmark-results/` directory and writes eight 300 dpi PNGs and four CSVs there. Omitting `--output` would overwrite files in the [committed archive](../results/phase6/). For the full suite and Ruff commands, see [Run the checks](../README.md#run-the-checks).
+
+## Historical verification checkpoint
+
+When the convergence and export checks were introduced, **137 tests passed**. This included the [126 earlier solver checks](verification.md#historical-verification-checkpoint) and 11 checks of convergence, numerical data and image resolution. That run used Python 3.15.2, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2, pytest 9.2.0 and Ruff 0.17.6. The later [v1.0.0 audit](release_audit.md#compatibility-and-executed-checks) recorded 148 passing tests.
