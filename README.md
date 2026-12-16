@@ -139,7 +139,9 @@ Successive halvings gave displacement orders of 4.0000–4.0164 and energy order
 
 ## Verification
 
-**Local Windows checks.** The [v1.0.0 audit](docs/release_audit.md#compatibility-and-executed-checks) recorded 148 passing tests on Windows x64 with CPython 3.11.18, 3.13.18 and 3.15.2. The solver-only installation passed 129 applicable tests on CPython 3.10.22. A [local rerun](docs/release_audit.md#post-publication-verification) on CPython 3.15.2 passed all 148 tests, `pip check` and both Ruff checks.
+**Local Windows checks.** At commit `d3ace19`, all 150 tests passed locally on Windows x64 with CPython 3.15.2.
+
+**v1.0.0 verification.** The [release audit](docs/release_audit.md#compatibility-and-executed-checks) recorded 148 passing tests on Windows x64 with CPython 3.11.18, 3.13.18 and 3.15.2. The solver-only installation passed 129 applicable tests on CPython 3.10.22. A [local rerun of v1.0.0](docs/release_audit.md#post-publication-verification) on CPython 3.15.2 passed all 148 tests, `pip check` and both Ruff checks.
 
 **Hosted CI.** On 29 November 2026, all eight GitHub Actions jobs passed for both the [`main` branch](https://github.com/hastanelvan/StructuraFEA/actions/runs/46289612548) and the [`v1.0.0` tag](https://github.com/hastanelvan/StructuraFEA/actions/runs/46290079352) at [commit `72098c7`](https://github.com/hastanelvan/StructuraFEA/commit/72098c72bdab1de19c1239197cfd786a3d9d4a28). On Windows and Ubuntu, the [workflow](.github/workflows/verify.yml) ran the solver subset on Python 3.10 and the full suite on 3.11, 3.13 and 3.15. macOS remains unverified.
 
@@ -211,7 +213,7 @@ The generator creates eight PNGs and four CSVs under the Git-ignored `build/` di
 
 ![Dashboard refinement plot and table showing displacement and energy errors under uniform load](docs/images/dashboard-mesh-refinement.png)
 
-More dashboard views include [material selection](docs/images/dashboard-materials.png), [displacement comparison](docs/images/dashboard-displacement.png), and [theory and verification](docs/images/dashboard-theory.png).
+More dashboard views include [material selection](docs/images/dashboard-materials.png), [displacement comparison](docs/images/dashboard-displacement.png), and [theory and verification in v1.0.0](docs/images/dashboard-theory.png).
 
 ## Limitations
 
