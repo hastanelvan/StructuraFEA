@@ -1,8 +1,6 @@
 # Changelog
 
-## Unreleased
-
-Planned for **v1.0.1**.
+## v1.0.1 - 2026-12-16
 
 ### Added
 
