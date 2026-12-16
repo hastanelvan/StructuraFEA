@@ -6,8 +6,6 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from examples.mesh_convergence import ELEMENT_COUNTS, energy_error
-from examples.scientific_visualization import sample_fields
 from structura_fea import (
     BeamGeometry,
     CantileverSolution,
@@ -16,6 +14,7 @@ from structura_fea import (
     RectangularSection,
     solve_cantilever,
 )
+from structura_fea._postprocessing import ELEMENT_COUNTS, energy_error, sample_fields
 from structura_fea._validation import positive_real
 
 # Representative isotropic elastic moduli, in GPa. Alloy and condition matter.

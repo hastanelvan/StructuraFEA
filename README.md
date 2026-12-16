@@ -193,9 +193,9 @@ The generator creates eight PNGs and four CSVs under the Git-ignored `build/` di
 
 | Path | Responsibility |
 | --- | --- |
-| `structura_fea/` | Materials, geometry, analytical model, element operators, sparse assembly and solved fields |
+| `structura_fea/` | Materials, geometry, analytical model, element operators, sparse assembly, solved fields, field sampling and energy-error integration |
 | `dashboard/` and `app.py` | Engineering-unit conversion, extrema, chart data, downloads and Streamlit interface |
-| `examples/` | Independent rational benchmark, error integration and reproducible export scripts |
+| `examples/` | Independent rational benchmark, mesh convergence study and reproducible export scripts |
 | `tests/` | Solver verification, scientific export checks and dashboard interaction tests |
 | `results/phase6/` | Eight benchmark PNGs and four machine-readable CSVs |
 | `docs/` | Derivations, verification tables, convergence measurements and release audit |

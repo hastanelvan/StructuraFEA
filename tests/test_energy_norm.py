@@ -4,9 +4,9 @@ from math import isnan, sqrt
 
 import pytest
 
-from examples.mesh_convergence import energy_error
 from examples.verify_cantilever import benchmark_beam
 from structura_fea import CantileverSolution, solve_cantilever
+from structura_fea._postprocessing import energy_error
 
 
 @pytest.mark.parametrize("load", [0.0, 1e-175, -1e175])
